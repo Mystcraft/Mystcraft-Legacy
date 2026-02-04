@@ -281,6 +281,9 @@ public class Mystcraft {
 
 		FMLInterModComms.sendMessage("reccomplex", "registerDimensionType", "MYSTCRAFT_PROFILING");
 
+		//Fixes the vanilla portal sound playing when linking (only works when MelonLib is also installed)
+		FMLInterModComms.sendMessage("melonlib", "DimensionTeleporterSoundFix", "com.xcompwiz.mystcraft.linking.LinkController$LinkTeleporter");
+
 		NBTTagCompound tagRegisterDimensionTypes = new NBTTagCompound();
 		tagRegisterDimensionTypes.setInteger("dimensionID", Integer.MIN_VALUE); //HellFire> MIN_VALUE is the id for the profiling dimension
 		NBTTagList types = new NBTTagList();
